@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Theme Colors (Dark Navy & Gold) */
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+  --card: #1E293B;
+  
+  --primary: #0F172A;
+  --secondary: #1E293B;
+  --accent: #F59E0B;
+  --success: #10B981;
+  --danger: #EF4444;
+
+  /* Premium Glassmorphism & Soft Shadows Extensions */
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --premium-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.7);
+}
+
+@theme inline {
+  /* Color Mappings for Tailwind CSS */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  /* Font Configurations */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+
+  /* Custom Glassmorphism & Premium UI Utilities */
+  --background-image-glass: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+  --box-shadow-premium: var(--premium-shadow);
+}
+
+/* Base Configuration */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use Poppins for that Premium SaaS look */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* --- Premium Recruiter-Friendly UI Utilities --- */
+
+/* Glassmorphism Card Utility */
+.premium-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--premium-shadow);
+}
+
+/* Custom Smooth Transitions (Perfect for Framer Motion Sync) */
+.smooth-transition {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar for Dashboard View */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
